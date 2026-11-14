@@ -1,0 +1,8 @@
+---
+import { SHAPES, blobPath } from '../lib/blob.js';
+const { shape = 'a', color = 'blue', class: cls = '', tension = 1 } = Astro.props;
+const d = blobPath(SHAPES[shape], { tension });
+---
+<svg class={`blob ${cls}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d={d} fill={`var(--${color})`} />
+</svg>

@@ -1,0 +1,59 @@
+{
+  "title": "The COLORS — sourdough u boji",
+  "description": "Concept bistro u kom je sve od sourdough testa, a testo je obojeno isključivo prirodnim sastojcima.",
+  "enter": "Klikni i uđi",
+  "kicker": "Koncept za websajt The COLORS",
+  "skip": "Preskoči na sadržaj",
+  "tagline": "Sourdough u boji.",
+  "menu": {
+    "title": "Sve je od sourdough testa.",
+    "items": [
+      {
+        "name": "Pica",
+        "line": "Testo u boji, sosevi iz naše kuhinje."
+      },
+      {
+        "name": "Focaccia",
+        "line": "Focaccia presečena i napunjena sporo pečenim mesom."
+      },
+      {
+        "name": "Caccia",
+        "line": "Testo sa ogromnim mehurima, presečeno i napunjeno."
+      },
+      {
+        "name": "Scacciata",
+        "line": "Okrugla pica sa poklopcem od testa."
+      },
+      {
+        "name": "Kalcona",
+        "line": "Pica preklopljena napola i zatvorena."
+      },
+      {
+        "name": "Burger",
+        "line": "Zemička je brioš od sourdough testa."
+      }
+    ],
+    "photoSoon": "fotografija stiže"
+  },
+  "box": {
+    "title": "Prepoznaćeš nas po kutiji.",
+    "text": "Bela, sa šest uglova i našim šarama. Takvu nema niko drugi."
+  },
+  "meal": {
+    "title": "Svaki proizvod je ceo obrok.",
+    "text": "Sve što pravimo napravljeno je da ti bude kompletan obrok, a ne užina."
+  },
+  "house": {
+    "title": "Sve pravimo sami.",
+    "text": "Testo, sosevi, meso. Sve nastaje u našoj kuhinji, ništa ne stiže gotovo.",
+    "alt": "Kuvar u profesionalnoj kuhinji"
+  },
+  "visit": {
+    "title": "Gde smo",
+    "text": "Adresa, radno vreme i telefon stižu uskoro."
+  },
+  "natural": {
+    "title": "Boja je prirodna.",
+    "text": "Svako testo bojimo prirodnim sastojcima. Veštačke boje ne koristimo, nikad."
+  }
+}

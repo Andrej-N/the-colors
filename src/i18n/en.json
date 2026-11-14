@@ -1,0 +1,59 @@
+{
+  "title": "The COLORS — sourdough in colour",
+  "description": "A concept bistro where everything is sourdough and the dough is coloured with natural ingredients only.",
+  "enter": "Click to come in",
+  "kicker": "Website concept for The COLORS",
+  "skip": "Skip to content",
+  "tagline": "Sourdough in colour.",
+  "menu": {
+    "title": "Everything is sourdough.",
+    "items": [
+      {
+        "name": "Pizza",
+        "line": "Coloured dough, sauces from our own kitchen."
+      },
+      {
+        "name": "Focaccia",
+        "line": "Focaccia split and filled with slow-roasted meat."
+      },
+      {
+        "name": "Caccia",
+        "line": "Dough with huge air bubbles, split and filled."
+      },
+      {
+        "name": "Scacciata",
+        "line": "A round pizza with a lid of dough."
+      },
+      {
+        "name": "Calzone",
+        "line": "A pizza folded in half and sealed."
+      },
+      {
+        "name": "Burger",
+        "line": "The bun is sourdough brioche."
+      }
+    ],
+    "photoSoon": "photo coming"
+  },
+  "box": {
+    "title": "You'll know us by the box.",
+    "text": "White, six corners, covered in our colours. Nobody else has one."
+  },
+  "meal": {
+    "title": "Every item is a whole meal.",
+    "text": "Everything we make is built to be a complete meal, not a snack."
+  },
+  "house": {
+    "title": "We make all of it.",
+    "text": "Dough, sauces, meat. All of it is made in our kitchen, nothing arrives ready-made.",
+    "alt": "A chef in a professional kitchen"
+  },
+  "visit": {
+    "title": "Find us",
+    "text": "Address, opening hours and phone are coming soon."
+  },
+  "natural": {
+    "title": "The colour is natural.",
+    "text": "Every dough is coloured with natural ingredients. We never use artificial colouring."
+  }
+}

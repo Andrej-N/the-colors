@@ -1,0 +1,200 @@
+---
+import fs from 'node:fs';
+import '@fontsource/titan-one/latin-400.css';
+import '@fontsource/titan-one/latin-ext-400.css';
+import '@fontsource-variable/familjen-grotesk/wght.css';
+import '../styles/global.css';
+import Blob from './Blob.astro';
+import Cluster from './Cluster.astro';
+import { SHAPES, blobPath } from '../lib/blob.js';
+
+const { t, lang } = Astro.props;
+// site may live under a sub-path (GitHub Pages project site)
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const other = lang === 'sr' ? { href: `${base}/en/`, label: 'EN', name: 'English' } : { href: `${base}/`, label: 'SR', name: 'Srpski' };
+
+// One look per menu item, in the order of the i18n list. The cut-out product
+// (public/photos/<slug>.webp, transparent background) sits on a blob whose
+// colour contrasts with the dough.
+const looks = [
+  { slug: 'pizza', color: 'yellow', shape: 'a' },
+  { slug: 'focaccia', color: 'orange', shape: 'd' },
+  { slug: 'sandwich', color: 'blue', shape: 'c' },
+  { slug: 'scacciata', color: 'red', shape: 'b' },
+  { slug: 'calzone', color: 'cyan', shape: 'e' },
+  { slug: 'burger', color: 'green', shape: 'f' },
+].map((l) => ({ ...l, photo: fs.existsSync(`public/photos/${l.slug}.webp`) ? `${base}/photos/${l.slug}.webp` : null }));
+const mealLooks = [
+  { color: 'blue', shape: 'a' },
+  { color: 'red', shape: 'c' },
+  { color: 'cyan', shape: 'e' },
+];
+const hex = blobPath(SHAPES.hex, { tension: 0.35 });
+// small colour spots scattered over the white lid: x, y, scale, shape, colour
+const lidSpots = [
+  [22, 30, 0.1, 'f', 'red'], [60, 19, 0.09, 'e', 'green'], [78, 36, 0.11, 'c', 'yellow'],
+  [14, 52, 0.08, 'a', 'cyan'], [28, 66, 0.12, 'd', 'orange'], [52, 78, 0.09, 'b', 'purple'],
+  [74, 66, 0.1, 'f', 'blue'], [40, 17, 0.07, 'e', 'purple'], [84, 54, 0.07, 'a', 'red'],
+  [43, 70, 0.06, 'c', 'green'],
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="alternate" hreflang="sr" href={`${base}/`} />
+    <link rel="alternate" hreflang="en" href={`${base}/en/`} />
+    <script is:inline>
+      (function () {
+        var c = document.documentElement.classList, seen = false;
+        try { seen = sessionStorage.getItem('colors-entered') === '1'; } catch (e) {}
+        c.add('js');
+        c.add(seen ? 'entered' : 'gated');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        {Object.entries(SHAPES).map(([k, pts]) => (
+          <clipPath id={`clip-${k}`} clipPathUnits="objectBoundingBox">
+            <path d={blobPath(pts, { scale: 0.01 })} />
+          </clipPath>
+        ))}
+      </defs>
+    </svg>
+
+    <button class="gate stage" id="gate" type="button">
+      <Cluster />
+      <span class="cta"><span class="cta-kicker">{t.kicker}</span><span class="cta-dot"><Blob shape="f" color="red" /></span>{t.enter}</span>
+      <span class="mark" aria-hidden="true"><span class="the">The</span>COLORS</span>
+    </button>
+
+    <a class="lang blobbox" href={other.href} hreflang={other.label.toLowerCase()} aria-label={other.name}>
+      <Blob shape="f" color="purple" />{other.label}
+    </a>
+
+    <main id="main">
+      <section class="hero stage">
+        <Cluster />
+        <img class="hero-dish" src={`${base}/photos/scacciata.webp`} alt={t.menu.items[3].name} width="909" height="657" />
+        <p class="tagline">{t.tagline}</p>
+        <h1 class="mark" aria-label="The COLORS"><span class="the" aria-hidden="true">The</span>{[..."COLORS"].map((c, i) => <span class={`l l-${i + 1}`} aria-hidden="true">{c}</span>)}</h1>
+      </section>
+
+      <section class="natural">
+        <span class="natural-spot natural-spot-1" data-reveal><Blob shape="d" color="green" /></span>
+        <span class="natural-spot natural-spot-2" data-reveal><Blob shape="f" color="orange" /></span>
+        <h2 class="title">{t.natural.title}</h2>
+        <p>{t.natural.text}</p>
+      </section>
+
+      <section class="menu">
+        <h2 class="title">{t.menu.title}</h2>
+        <ul class="dishes">
+          {t.menu.items.map((item, i) => (
+            <li class={`dish dish-${i + 1}`}>
+              <div class="dish-text">
+                <h3>{item.name}</h3>
+                {item.line && <p>{item.line}</p>}
+              </div>
+              <div class={`photo on-${looks[i].color}`} data-reveal>
+                <Blob shape={looks[i].shape} color={looks[i].color} />
+                {looks[i].photo
+                  ? <img src={looks[i].photo} alt={item.name} loading="lazy" />
+                  : <span class="photo-soon">{t.menu.photoSoon}</span>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="box">
+        <div class="box-art" data-reveal="box">
+          <svg viewBox="-30 -30 160 160" aria-hidden="true" focusable="false">
+            <path d={hex} class="box-skin" />
+            <g transform="translate(17 17) scale(.66)">
+              <path d={blobPath(SHAPES.a)} fill="var(--red)" />
+              <g transform="translate(14 14) scale(.72)"><path d={blobPath(SHAPES.d)} fill="var(--orange)" /></g>
+              <g transform="translate(26 24) scale(.2)"><path d={blobPath(SHAPES.f)} fill="var(--yellow)" /></g>
+              <g transform="translate(54 30) scale(.24)"><path d={blobPath(SHAPES.e)} fill="var(--yellow)" /></g>
+              <g transform="translate(36 54) scale(.26)"><path d={blobPath(SHAPES.c)} fill="var(--yellow)" /></g>
+              <g transform="translate(46 20) scale(.1)"><path d={blobPath(SHAPES.b)} fill="var(--green)" /></g>
+              <g transform="translate(28 46) scale(.09)"><path d={blobPath(SHAPES.f)} fill="var(--green)" /></g>
+              <g transform="translate(62 56) scale(.11)"><path d={blobPath(SHAPES.e)} fill="var(--green)" /></g>
+            </g>
+            <g class="lid">
+              <path d={hex} class="box-skin" />
+              {lidSpots.map(([x, y, s, shape, color]) => (
+                <g transform={`translate(${x} ${y}) scale(${s})`}><path d={blobPath(SHAPES[shape])} fill={`var(--${color})`} /></g>
+              ))}
+              <text x="50" y="47" text-anchor="middle" class="lid-the">The</text>
+              <text x="50" y="62" text-anchor="middle" class="lid-name">COLORS</text>
+            </g>
+          </svg>
+        </div>
+        <div class="box-text">
+          <h2 class="title">{t.box.title}</h2>
+          <p>{t.box.text}</p>
+        </div>
+      </section>
+
+      <section class="meal">
+        <h2 class="title">{t.meal.title}</h2>
+        <div class="meal-words" aria-hidden="true">
+          {mealLooks.map((m, i) => (
+            <span class={`meal-spot meal-spot-${i + 1}`} data-reveal><Blob shape={m.shape} color={m.color} /></span>
+          ))}
+        </div>
+        <p class="meal-text">{t.meal.text}</p>
+      </section>
+
+      <section class="house">
+        <div class="house-text blobbox on-blue">
+          <Blob shape="d" color="blue" />
+          <h2 class="title">{t.house.title}</h2>
+          <p>{t.house.text}</p>
+        </div>
+        <img class="house-photo" data-reveal src={`${base}/photos/kitchen.webp`} alt={t.house.alt} width="960" height="800" loading="lazy" />
+      </section>
+
+      <section class="visit">
+        <span class="visit-blob" data-reveal><Blob shape="c" color="cyan" /></span>
+        <h2 class="title">{t.visit.title}</h2>
+        <p>{t.visit.text}</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <Cluster />
+      <p class="mark" aria-label="The COLORS"><span class="the">The</span>COLORS</p>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const gate = document.getElementById('gate');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function open() {
+        try { sessionStorage.setItem('colors-entered', '1'); } catch (e) {}
+        const done = () => { root.classList.remove('gated'); root.classList.add('entered'); gate.hidden = true; };
+        if (calm) return done();
+        gate.classList.add('spill');
+        setTimeout(() => gate.classList.add('gone'), 1300);
+        setTimeout(done, 1900);
+      }
+      if (root.classList.contains('entered')) gate.hidden = true;
+      else gate.addEventListener('click', open, { once: true });
+
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }, { threshold: 0.25 });
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

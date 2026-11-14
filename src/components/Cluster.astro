@@ -1,0 +1,22 @@
+---
+// The blob cluster from the logo sketch. Positions are measured off the drawing
+// (percent of the cluster box); orange is added for the carrot dough.
+import Blob from './Blob.astro';
+const { class: cls = '' } = Astro.props;
+const blobs = [
+  { color: 'yellow', shape: 'c', x: 62, y: 24, w: 27, h: 38 },
+  { color: 'red',    shape: 'b', x: 39, y: 17, w: 28, h: 51 },
+  { color: 'green',  shape: 'd', x: 26, y: 59, w: 44, h: 41 },
+  { color: 'blue',   shape: 'a', x: 0,  y: 16, w: 50, h: 60 },
+  { color: 'cyan',   shape: 'e', x: 72, y: 58, w: 26, h: 23 },
+  { color: 'purple', shape: 'f', x: 74, y: 0,  w: 15, h: 17 },
+  { color: 'orange', shape: 'f', x: 5,  y: 80, w: 15, h: 17 },
+];
+---
+<div class={`cluster ${cls}`} aria-hidden="true">
+  {blobs.map((b, i) => (
+    <span class="c-blob" style={`left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;--i:${i}`}>
+      <Blob shape={b.shape} color={b.color} />
+    </span>
+  ))}
+</div>
